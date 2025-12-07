@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Form UI</title>
+
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Lato:wght@100;300;400;700;900&display=swap");
+
+      body {
+        font-family: "Lato", sans-serif;
+      }
+
+      #submit {
+        background-color: black;
+        color: white;
+        padding: 8px 16px;
+        border: none;
+        cursor: pointer;
+      }
+
+      /* Circular Progress Bar */
+      .circle-wrapper {
+        width: 180px;
+        height: 180px;
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      svg {
+        transform: rotate(-90deg);
+      }
+
+      .progress-value {
+        position: absolute;
+        font-size: 22px;
+        font-weight: 700;
+      }
+
+      /* Checklist */
+      .checklist {
+        margin-top: 20px;
+        font-size: 14px;
+      }
+
+      .checklist-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 8px;
+      }
+
+      #data {
+        font-size: large;
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Form UI</h1>
+
+    <table>
+      <tr>
+        <!-- LEFT SIDE FORM -->
+        <td>
+          Full Name <br />
+          <input type="text" placeholder="What should we call you?" id="name" />
+          <br /><br />
+
+          Email <br />
+          <input type="email" placeholder="Your email" id="email" />
+          <br /><br />
+
+          Enter password <br />
+          <input type="password" placeholder="xxxxxxxxx" id="password" />
+          <br /><br />
+
+          Confirm password <br />
+          <input type="password" placeholder="xxxxxxxxx" id="confirm" />
+          <br /><br />
+
+          <input type="button" value="Update profile" id="submit" />
+          <br>
+          <br>
+          <br>
+          <div id="data"></div>
+        </td>
+
+        <!-- RIGHT SIDE CIRCULAR PROGRESS + CHECKLIST -->
+        <td style="padding-left: 50px; vertical-align: top;">
+          <div class="circle-wrapper">
+            <svg width="180" height="180">
+              <circle
+                cx="90"
+                cy="90"
+                r="80"
+                stroke="#ddd"
+                stroke-width="12"
+                fill="none"
+              ></circle>
+
+              <circle
+                id="progressCircle"
+                cx="90"
+                cy="90"
+                r="80"
+                stroke="#4caf50"
+                stroke-width="12"
+                fill="none"
+                stroke-linecap="round"
+                stroke-dasharray="502"
+                stroke-dashoffset="502"
+              ></circle>
+            </svg>
+
+            <div class="progress-value" id="progressValue">0%</div>
+          </div>
+
+          <!-- Checklist -->
+          <div class="checklist">
+            <div class="checklist-item">
+              <input type="checkbox" id="check-name" disabled /> Full Name
+            </div>
+
+            <div class="checklist-item">
+              <input type="checkbox" id="check-email" disabled /> Email
+            </div>
+
+            <div class="checklist-item">
+              <input type="checkbox" id="check-password" disabled /> Password
+            </div>
+
+            <div class="checklist-item">
+              <input type="checkbox" id="check-confirm" disabled /> Confirm Password
+            </div>
+          </div>
+        </td>
+      </tr>
+    </table>
+
+    <script>
+      const fields = ["name", "email", "password", "confirm"];
+
+      const progressCircle = document.getElementById("progressCircle");
+      const progressValue = document.getElementById("progressValue");
+
+      const circleLength = 2 * Math.PI * 80; // circumference of circle
+      progressCircle.style.strokeDasharray = circleLength;
+
+      fields.forEach((id) => {
+        document.getElementById(id).addEventListener("input", updateProgress);
+      });
+
+      function updateProgress() {
+        let filled = 0;
+
+        fields.forEach((id) => {
+          const value = document.getElementById(id).value.trim();
+          const checkbox = document.getElementById("check-" + id);
+
+          if (value !== "") {
+            filled++;
+            checkbox.checked = true;
+          } else {
+            checkbox.checked = false;
+          }
+        });
+
+        const percent = Math.round((filled / fields.length) * 100);
+
+        // update circular bar
+        const offset = circleLength - (percent / 100) * circleLength;
+        progressCircle.style.strokeDashoffset = offset;
+
+        progressValue.innerText = percent + "%";
+      }
+
+      document.getElementById("submit").addEventListener("click", function () {
+        let name = document.getElementById("name").value
+        let email = document.getElementById("email").value
+        let password = document.getElementById("password").value
+        let confirm = document.getElementById("confirm").value
+
+        if (password != confirm) {
+            alert("Confirmed password is not the same as the entered password!")
+        } else {
+            let result = String("Your name is- " + name + " and your email is- " + email + ".")
+            
+            resultd = `
+             ${result}
+             <a href="https://www.youtube.com/">Click here to get started.</a>
+            `
+
+            document.getElementById("data").innerHTML += resultd
+        }
+      })
+    </script>
+  </body>
+</html>
